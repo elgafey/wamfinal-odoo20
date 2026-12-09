@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Purchasing section: visible to the distribution officer only -->
+
+    <record id="action_branch_pending_pos" model="ir.actions.act_window">
+        <field name="name">POs Pending Distribution</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('state', '=', 'purchase'), ('distribution_state', '!=', 'full')]</field>
+        <field name="search_view_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No purchase order waiting for distribution
+            </p>
+        </field>
+    </record>
+
+    <record id="action_branch_receipts" model="ir.actions.act_window">
+        <field name="name">Branch Receipts</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,kanban,form,activity</field>
+        <field name="domain">[('is_branch_receipt', '=', True)]</field>
+        <field name="context">{'contact_display': 'partner_address'}</field>
+        <field name="search_view_id" ref="stock.view_picking_internal_search"/>
+    </record>
+
+    <!-- Branch section: visible to the branch receiving employees only -->
+
+    <record id="action_branch_my_receipts" model="ir.actions.act_window">
+        <field name="name">My Branch Receipts</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,kanban,form,activity</field>
+        <field name="domain">[
+            ('is_branch_receipt', '=', True),
+            ('picking_type_id.code', '=', 'incoming'),
+        ]</field>
+        <field name="context">{'contact_display': 'partner_address', 'search_default_available': 1}</field>
+        <field name="search_view_id" ref="stock.view_picking_internal_search"/>
+    </record>
+
+    <record id="view_picking_internal_search_branch_receiving" model="ir.ui.view">
+        <field name="name">stock.picking.search.branch.receiving</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <filter name="available" position="after">
+                <filter name="branch_done" string="Done" domain="[('state', '=', 'done')]"/>
+            </filter>
+        </field>
+    </record>
+
+    <menuitem id="menu_branch_receiving_root"
+              name="Branch Receiving"
+              web_icon="branch_receiving,static/description/icon.png"
+              sequence="45"
+              groups="branch_receiving.group_branch_distribution_officer,branch_receiving.group_branch_receiving_employee"/>
+
+    <menuitem id="menu_branch_purchasing_section"
+              name="Purchasing"
+              parent="menu_branch_receiving_root"
+              sequence="10"
+              groups="branch_receiving.group_branch_distribution_officer"/>
+
+    <menuitem id="menu_branch_pending_pos"
+              name="POs Pending Distribution"
+              parent="menu_branch_purchasing_section"
+              action="action_branch_pending_pos"
+              sequence="10"/>
+
+    <menuitem id="menu_branch_receipts"
+              name="Branch Receipts"
+              parent="menu_branch_purchasing_section"
+              action="action_branch_receipts"
+              sequence="20"/>
+
+    <menuitem id="menu_branch_receiving_section"
+              name="Branch"
+              parent="menu_branch_receiving_root"
+              sequence="20"
+              groups="branch_receiving.group_branch_receiving_employee"/>
+
+    <menuitem id="menu_branch_my_receipts"
+              name="My Branch Receipts"
+              parent="menu_branch_receiving_section"
+              action="action_branch_my_receipts"
+              sequence="10"/>
+
+</odoo>

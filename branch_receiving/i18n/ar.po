@@ -1,0 +1,582 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* branch_receiving
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 09:00+0000\n"
+"PO-Revision-Date: 2026-12-09 09:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#. module: branch_receiving
+#: model:ir.model,name:branch_receiving.model_distribute_wizard
+#: model:ir.model.fields,field_description:branch_receiving.field_purchase_order__distribution_state
+msgid "Branch Distribution"
+msgstr "توزيع الفروع"
+
+#. module: branch_receiving
+#: model:ir.model,name:branch_receiving.model_distribute_wizard_line
+msgid "Branch Distribution Line"
+msgstr "بند توزيع الفروع"
+
+#. module: branch_receiving
+#: model:res.groups.privilege,name:branch_receiving.privilege_branch_receiving
+#: model:ir.ui.menu,name:branch_receiving.menu_branch_receiving_root
+msgid "Branch Receiving"
+msgstr "استلام الفروع"
+
+#. module: branch_receiving
+#: model:res.groups,name:branch_receiving.group_branch_distribution_officer
+msgid "Purchase Distribution Officer"
+msgstr "مسؤول توزيع المشتريات"
+
+#. module: branch_receiving
+#: model:res.groups,comment:branch_receiving.group_branch_distribution_officer
+msgid ""
+"Sees all purchase orders and all branch receipts, and distributes the "
+"purchase order quantities across the branches."
+msgstr ""
+"يرى جميع أوامر الشراء وجميع استلامات الفروع، ويوزع كميات أوامر الشراء على "
+"الفروع."
+
+#. module: branch_receiving
+#: model:res.groups,name:branch_receiving.group_branch_receiving_employee
+msgid "Branch Receiving Employee"
+msgstr "موظف استلام الفرع"
+
+#. module: branch_receiving
+#: model:res.groups,comment:branch_receiving.group_branch_receiving_employee
+msgid "Receives and validates the receipts of his own branches only."
+msgstr "يستلم ويؤكد استلامات فروعه فقط."
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_res_users__branch_warehouse_ids
+msgid "Branch Warehouses"
+msgstr "مستودعات الفروع"
+
+#. module: branch_receiving
+#: model:ir.model.fields,help:branch_receiving.field_res_users__branch_warehouse_ids
+msgid ""
+"Warehouses (branches) this user is responsible for. The branch receiving "
+"employees only see the receipts of these warehouses."
+msgstr ""
+"المستودعات (الفروع) المسؤول عنها هذا المستخدم. يرى موظفو استلام الفروع "
+"استلامات هذه المستودعات فقط."
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_stock_warehouse__is_po_receiving_branch
+msgid "PO Receiving Branch"
+msgstr "فرع استلام أوامر الشراء"
+
+#. module: branch_receiving
+#: model:ir.model.fields,help:branch_receiving.field_stock_warehouse__is_po_receiving_branch
+msgid ""
+"Unchecked warehouses are not proposed in the branch distribution of purchase "
+"orders. Use it to exclude old or duplicate warehouses."
+msgstr ""
+"المستودعات غير المُحددة لا تُقترح في توزيع أوامر الشراء على الفروع. استخدمها "
+"لاستبعاد المستودعات القديمة أو المكررة."
+
+#. module: branch_receiving
+#: model:ir.model.fields,help:branch_receiving.field_purchase_order__distribution_state
+msgid ""
+"Distribution of the product quantities of this order across the branch "
+"warehouses."
+msgstr "توزيع كميات المنتجات في هذا الأمر على مستودعات الفروع."
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_purchase_order__branch_picking_count
+msgid "Branch Receipts Count"
+msgstr "عدد استلامات الفروع"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_purchase_order_line__qty_distributed
+msgid "Distributed Qty"
+msgstr "الكمية المُوزَّعة"
+
+#. module: branch_receiving
+#: model:ir.model.fields,help:branch_receiving.field_purchase_order_line__qty_distributed
+msgid ""
+"Quantity of this line that has been distributed to the branch warehouses "
+"through branch receipts."
+msgstr ""
+"كمية هذا البند التي وُزِّعت على مستودعات الفروع عبر استلامات الفروع."
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_purchase_order_line__qty_undistributed
+msgid "Undistributed Qty"
+msgstr "الكمية غير المُوزَّعة"
+
+#. module: branch_receiving
+#: model:ir.model.fields,help:branch_receiving.field_purchase_order_line__qty_undistributed
+msgid "Ordered quantity that has not been distributed to any branch yet."
+msgstr "الكمية المطلوبة التي لم تُوزَّع بعد على أي فرع."
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_stock_picking__is_branch_receipt
+msgid "Branch Receipt"
+msgstr "استلام فرعي"
+
+#. module: branch_receiving
+#: model:ir.model.fields,help:branch_receiving.field_stock_picking__is_branch_receipt
+msgid ""
+"Created by the distribution of a purchase order to the branch warehouses. "
+"Branch receiving employees only see the branch receipts of their own "
+"branches."
+msgstr ""
+"أنشئ بتوزيع أمر شراء على مستودعات الفروع. يرى موظفو استلام الفروع استلامات "
+"فروعهم فقط."
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard__branch_ids
+#: model_terms:ir.ui.view,arch_db:branch_receiving.purchase_order_form_branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.view_users_form_branch_receiving
+msgid "Branches"
+msgstr "الفروع"
+
+#. module: branch_receiving
+#: model:ir.model.fields,help:branch_receiving.field_distribute_wizard__branch_ids
+msgid "Branches that will receive the quantities (step 1)."
+msgstr "الفروع التي ستستلم الكميات (الخطوة 1)."
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard__line_ids
+msgid "Lines"
+msgstr "البنود"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard__purchase_order_id
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__purchase_line_id
+msgid "Purchase Order"
+msgstr "أمر الشراء"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard__wizard_id
+msgid "Wizard"
+msgstr "المعالج"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__ordered_qty
+msgid "Ordered"
+msgstr "المطلوبة"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__distributed_qty
+msgid "Already Distributed"
+msgstr "المُوزَّعة سابقاً"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__remaining_qty
+msgid "Remaining"
+msgstr "المتبقي"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__total_entered
+msgid "Total Entered"
+msgstr "إجمالي المُدخل"
+
+#. module: branch_receiving
+#: model:ir.model.fields,help:branch_receiving.field_distribute_wizard_line__total_entered
+msgid "Sum of the quantities entered across the branch columns."
+msgstr "مجموع الكميات المُدخلة في أعمدة الفروع."
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__left_after
+msgid "Left After"
+msgstr "المتبقي بعد الإدخال"
+
+#. module: branch_receiving
+#: model:ir.model.fields,help:branch_receiving.field_distribute_wizard_line__left_after
+msgid ""
+"Remaining quantity minus the total entered: negative means the line is over-"
+"distributed, zero means fully distributed."
+msgstr ""
+"الكمية المتبقية ناقص إجمالي المُدخل: القيمة السالبة تعني أن البند مُوزَّع بشكل "
+"زائد، والصفر تعني اكتمال التوزيع."
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_1
+msgid "Branch Slot 1"
+msgstr "خانة الفرع 1"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_2
+msgid "Branch Slot 2"
+msgstr "خانة الفرع 2"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_3
+msgid "Branch Slot 3"
+msgstr "خانة الفرع 3"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_4
+msgid "Branch Slot 4"
+msgstr "خانة الفرع 4"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_5
+msgid "Branch Slot 5"
+msgstr "خانة الفرع 5"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_6
+msgid "Branch Slot 6"
+msgstr "خانة الفرع 6"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_7
+msgid "Branch Slot 7"
+msgstr "خانة الفرع 7"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_8
+msgid "Branch Slot 8"
+msgstr "خانة الفرع 8"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_9
+msgid "Branch Slot 9"
+msgstr "خانة الفرع 9"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_10
+msgid "Branch Slot 10"
+msgstr "خانة الفرع 10"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_11
+msgid "Branch Slot 11"
+msgstr "خانة الفرع 11"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_12
+msgid "Branch Slot 12"
+msgstr "خانة الفرع 12"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_13
+msgid "Branch Slot 13"
+msgstr "خانة الفرع 13"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_14
+msgid "Branch Slot 14"
+msgstr "خانة الفرع 14"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_15
+msgid "Branch Slot 15"
+msgstr "خانة الفرع 15"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_16
+msgid "Branch Slot 16"
+msgstr "خانة الفرع 16"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_17
+msgid "Branch Slot 17"
+msgstr "خانة الفرع 17"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_18
+msgid "Branch Slot 18"
+msgstr "خانة الفرع 18"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_19
+msgid "Branch Slot 19"
+msgstr "خانة الفرع 19"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__qty_20
+msgid "Branch Slot 20"
+msgstr "خانة الفرع 20"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__uom_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: branch_receiving
+#: model:ir.model.fields,field_description:branch_receiving.field_distribute_wizard_line__product_id
+msgid "Product"
+msgstr "المنتج"
+
+#. module: branch_receiving
+#: model:ir.model.fields.selection,name:branch_receiving.selection__purchase_order__distribution_state__none
+msgid "Not Distributed"
+msgstr "غير مُوزَّع"
+
+#. module: branch_receiving
+#: model:ir.model.fields.selection,name:branch_receiving.selection__purchase_order__distribution_state__partial
+msgid "Partially Distributed"
+msgstr "مُوزَّع جزئياً"
+
+#. module: branch_receiving
+#: model:ir.model.fields.selection,name:branch_receiving.selection__purchase_order__distribution_state__full
+msgid "Fully Distributed"
+msgstr "مُوزَّع بالكامل"
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/purchase_order.py:0
+#: model_terms:ir.ui.view,arch_db:branch_receiving.purchase_order_form_branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.distribute_wizard_view_form_step1
+#: model_terms:ir.ui.view,arch_db:branch_receiving.distribute_wizard_view_form_step2
+msgid "Distribute to Branches"
+msgstr "التوزيع على الفروع"
+
+#. module: branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.purchase_order_form_branch_receiving
+msgid "Cancel Distribution"
+msgstr "إلغاء التوزيع"
+
+#. module: branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.distribute_wizard_view_form_step1
+msgid "Next"
+msgstr "التالي"
+
+#. module: branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.distribute_wizard_view_form_step1
+msgid ""
+"Select the branches that will receive the quantities, then click Next."
+msgstr "حدّد الفروع التي ستستلم الكميات ثم انقر «التالي»."
+
+#. module: branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.distribute_wizard_view_form_step2
+msgid "Distribute remaining equally"
+msgstr "توزيع المتبقي بالتساوي"
+
+#. module: branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.distribute_wizard_view_form_step2
+msgid "Clear all"
+msgstr "مسح الكل"
+
+#. module: branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.distribute_wizard_view_form_step2
+msgid "Confirm Distribution"
+msgstr "تأكيد التوزيع"
+
+#. module: branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.distribute_wizard_view_form_step2
+msgid "Back"
+msgstr "رجوع"
+
+#. module: branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.distribute_wizard_view_form_step1
+#: model_terms:ir.ui.view,arch_db:branch_receiving.distribute_wizard_view_form_step2
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.distribute_wizard_view_form_step2
+msgid "Distribution"
+msgstr "التوزيع"
+
+#. module: branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.purchase_order_form_branch_receiving
+msgid "Distributed"
+msgstr "المُوزَّعة"
+
+#. module: branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.purchase_order_form_branch_receiving
+msgid "To Distribute"
+msgstr "المراد توزيعها"
+
+#. module: branch_receiving
+#: model_terms:ir.ui.view,arch_db:branch_receiving.view_picking_internal_search_branch_receiving
+msgid "Done"
+msgstr "مُنجز"
+
+#. module: branch_receiving
+#: model:ir.ui.menu,name:branch_receiving.menu_branch_purchasing_section
+msgid "Purchasing"
+msgstr "المشتريات"
+
+#. module: branch_receiving
+#: model:ir.ui.menu,name:branch_receiving.menu_branch_receiving_section
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: branch_receiving
+#: model:ir.actions.act_window,name:branch_receiving.action_branch_pending_pos
+#: model:ir.ui.menu,name:branch_receiving.menu_branch_pending_pos
+msgid "POs Pending Distribution"
+msgstr "أوامر الشراء في انتظار التوزيع"
+
+#. module: branch_receiving
+#: model:ir.actions.act_window,name:branch_receiving.action_branch_receipts
+#: model:ir.ui.menu,name:branch_receiving.menu_branch_receipts
+#: model_terms:ir.ui.view,arch_db:branch_receiving.purchase_order_form_branch_receiving
+msgid "Branch Receipts"
+msgstr "استلامات الفروع"
+
+#. module: branch_receiving
+#: model:ir.actions.act_window,name:branch_receiving.action_branch_my_receipts
+#: model:ir.ui.menu,name:branch_receiving.menu_branch_my_receipts
+msgid "My Branch Receipts"
+msgstr "استلامات فرعي"
+
+#. module: branch_receiving
+#: model_terms:ir.actions.act_window,help:branch_receiving.action_branch_pending_pos
+msgid "No purchase order waiting for distribution"
+msgstr "لا توجد أوامر شراء في انتظار التوزيع"
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/purchase_order.py:0
+msgid "You can only distribute confirmed purchase orders."
+msgstr "يمكن توزيع أوامر الشراء المؤكدة فقط."
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/purchase_order.py:0
+msgid ""
+"This purchase order has no product line that can be distributed to the "
+"branches."
+msgstr "لا يتضمن أمر الشراء هذا بنداً منتجاً قابلاً للتوزيع على الفروع."
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/wizard/distribute_wizard.py:0
+msgid "Select at least one branch before continuing."
+msgstr "حدّد فرعاً واحداً على الأقل قبل المتابعة."
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/wizard/distribute_wizard.py:0
+#, python-format
+msgid ""
+"You selected %(count)s branches but the quantity grid supports at most "
+"%(max)s branches. Deselect some branches to continue."
+msgstr ""
+"لقد اخترت %(count)s فروع بينما شبكة الكميات تدعم %(max)s فروع كحد أقصى. ألغِ "
+"تحديد بعض الفروع للمتابعة."
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/purchase_order.py:0
+#: code:addons/branch_receiving/wizard/distribute_wizard.py:0
+msgid "Enter at least one quantity to distribute."
+msgstr "أدخل كمية واحدة على الأقل للتوزيع."
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/purchase_order.py:0
+#: code:addons/branch_receiving/wizard/distribute_wizard.py:0
+msgid "Distributed quantities cannot be negative."
+msgstr "لا يمكن أن تكون الكميات المُوزَّعة سالبة."
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/purchase_order.py:0
+#, python-format
+msgid ""
+"Some quantities of %(order)s were already received on a receipt that is not "
+"a branch receipt (%(pickings)s). Cancel that receipt or handle it before "
+"distributing the order to the branches."
+msgstr ""
+"تم استلام بعض كميات %(order)s بالفعل على استلام ليس من استلامات الفروع "
+"(%(pickings)s). ألغِ ذلك الاستلام أو عالجه قبل توزيع الأمر على الفروع."
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/purchase_order.py:0
+#, python-format
+msgid ""
+"The total quantity distributed of %(product)s (%(distributed)s %(uom)s) "
+"exceeds the remaining undistributed quantity (%(remaining)s %(uom)s)."
+msgstr ""
+"إجمالي الكمية المُوزَّعة من %(product)s (%(distributed)s %(uom)s) يتجاوز "
+"الكمية المتبقية غير المُوزَّعة (%(remaining)s %(uom)s)."
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/purchase_order.py:0
+#, python-format
+msgid ""
+"The distribution of %(order)s cannot be cancelled: the receipt(s) "
+"%(pickings)s already received goods (partly or fully). Return the goods "
+"first using the Return button on the receipt."
+msgstr ""
+"لا يمكن إلغاء توزيع %(order)s: الاستلام (الاستلامات) %(pickings)s استلمت "
+"البضاعة بالفعل (جزئياً أو كلياً). أعِد البضاعة أولاً باستخدام زر الإرجاع في "
+"الاستلام."
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/purchase_order.py:0
+#, python-format
+msgid "The order has been distributed to the branches: %s"
+msgstr "تم توزيع الأمر على الفروع: %s"
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/purchase_order.py:0
+#, python-format
+msgid "%(warehouse)s: %(receipt)s"
+msgstr "%(warehouse)s: %(receipt)s"
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/purchase_order.py:0
+msgid "New branch receipt to validate"
+msgstr "استلام فرعي جديد في انتظار التأكيد"
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/purchase_order.py:0
+#, python-format
+msgid ""
+"<p>A new receipt %s for the purchase order %s is waiting to be received in "
+"your branch %s.</p>"
+msgstr ""
+"<p>استلام جديد %s لأمر الشراء %s في انتظار الاستلام في فرعك %s.</p>"
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/purchase_order.py:0
+#, python-format
+msgid ""
+"The distribution to the branches has been cancelled by %s. The cancelled "
+"quantities are back to \"undistributed\"."
+msgstr ""
+"تم إلغاء التوزيع على الفروع بواسطة %s. الكميات الملغاة عادت إلى حالة "
+"\"غير مُوزَّعة\"."
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/stock_picking.py:0
+#, python-format
+msgid ""
+"As a Purchase Distribution Officer you cannot validate the branch "
+"receipt(s) %(pickings)s. Receiving the goods is done by the branch employees."
+msgstr ""
+"بصفتك مسؤول توزيع المشتريات لا يمكنك تأكيد الاستلام (الاستلامات) الفرعية "
+"%(pickings)s. استلام البضاعة يقوم به موظفو الفروع."
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/stock_picking.py:0
+#, python-format
+msgid ""
+"You cannot receive more than the quantity distributed to this branch on "
+"receipt %(picking)s: %(quantity)s %(uom)s of %(product)s were entered while "
+"only %(demand)s %(uom)s are distributed."
+msgstr ""
+"لا يمكنك استلام أكثر من الكمية المُوزَّعة على هذا الفرع في الاستلام "
+"%(picking)s: تم إدخال %(quantity)s %(uom)s من %(product)s بينما الكمية "
+"المُوزَّعة %(demand)s %(uom)s فقط."
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/stock_move.py:0
+#, python-format
+msgid ""
+"You cannot increase the distributed quantity of %(product)s on the branch "
+"receipt %(picking)s. Change the distribution on the purchase order instead."
+msgstr ""
+"لا يمكنك زيادة الكمية المُوزَّعة من %(product)s في الاستلام الفرعي %(picking)s. "
+"عدّل التوزيع على أمر الشراء بدلاً من ذلك."
+
+#. module: branch_receiving
+#: code:addons/branch_receiving/models/stock_move.py:0
+#, python-format
+msgid ""
+"You cannot add products to the branch receipt %s. Its quantities come from "
+"the distribution of the purchase order."
+msgstr ""
+"لا يمكنك إضافة منتجات إلى الاستلام الفرعي %s. كمياته مصدرها توزيع أمر الشراء."

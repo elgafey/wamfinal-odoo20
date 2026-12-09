@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="purchase_order_form_branch_receiving" model="ir.ui.view">
+        <field name="name">purchase.order.form.branch.receiving</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_view_picking']" position="after">
+                <button name="action_open_distribution_wizard" type="object"
+                        string="Distribute to Branches" class="btn-primary"
+                        data-hotkey="d"
+                        groups="branch_receiving.group_branch_distribution_officer"
+                        invisible="state != 'purchase' or distribution_state == 'full'"/>
+                <button name="action_cancel_distribution" type="object"
+                        string="Cancel Distribution"
+                        groups="branch_receiving.group_branch_distribution_officer"
+                        invisible="state != 'purchase' or distribution_state == 'none'"/>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button type="object" name="action_view_branch_picking"
+                        class="oe_stat_button" icon="business"
+                        groups="branch_receiving.group_branch_distribution_officer,branch_receiving.group_branch_receiving_employee"
+                        invisible="branch_picking_count == 0">
+                    <field name="branch_picking_count" widget="statinfo" string="Branch Receipts"/>
+                </button>
+            </xpath>
+            <xpath expr="//div[@name='receipt_status_on_form']" position="after">
+                <div name="branch_distribution_state" invisible="state != 'purchase'">
+                    <field name="distribution_state" widget="badge"
+                           decoration-success="distribution_state == 'full'"
+                           decoration-info="distribution_state == 'partial'"
+                           decoration-warning="distribution_state == 'none'"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='qty_received']" position="after">
+                <field name="qty_distributed" string="Distributed"
+                       column_invisible="parent.state != 'purchase'" optional="show"/>
+                <field name="qty_undistributed" string="To Distribute"
+                       column_invisible="parent.state != 'purchase'" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_list_branch_receiving" model="ir.ui.view">
+        <field name="name">purchase.order.list.branch.receiving</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="after">
+                <field name="distribution_state" optional="show" widget="badge"
+                       decoration-success="distribution_state == 'full'"
+                       decoration-info="distribution_state == 'partial'"
+                       decoration-warning="distribution_state == 'none'"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

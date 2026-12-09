@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- A dedicated "privilege" so the two groups appear as their own section
+         in Settings > Users (Odoo 20 replaced res.groups.category_id by
+         res.groups.privilege_id). -->
+    <record id="privilege_branch_receiving" model="res.groups.privilege">
+        <field name="name">Branch Receiving</field>
+        <field name="category_id" ref="base.module_category_supply_chain"/>
+    </record>
+
+    <!-- The purchasing officer: sees every purchase order and every receipt,
+         and distributes the quantities across the branches. He cannot validate
+         branch receipts: receiving is the job of the branches. -->
+    <record id="group_branch_distribution_officer" model="res.groups">
+        <field name="name">Purchase Distribution Officer</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_branch_receiving"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('purchase.group_purchase_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+        <field name="comment">Sees all purchase orders and all branch receipts,
+            and distributes the purchase order quantities across the branches.</field>
+    </record>
+
+    <!-- The branch receiving employee: sees, edits and validates only the
+        receipts of his own branches (see security/rules.xml and the
+        branch_warehouse_ids field on res.users). -->
+    <record id="group_branch_receiving_employee" model="res.groups">
+        <field name="name">Branch Receiving Employee</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="privilege_branch_receiving"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Receives and validates the receipts of his own
+            branches only.</field>
+    </record>
+
+</odoo>

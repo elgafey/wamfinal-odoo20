@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo 20 removed ir.rule: record rules are now records of the new
+         ir.access model. These records are the "record rules" of the branch
+         receiving employee group: a permission (group + domain) limited to the
+         receipts of the warehouses the user is responsible for
+         (res.users.branch_warehouse_ids). Permissions of other groups are not
+         restricted by these records, which is why the branch employees must
+         not be given stock.group_stock_user. -->
+    <data noupdate="1">
+
+        <record id="branch_receipt_picking_rule" model="ir.access">
+            <field name="name">Branch Receiving: own branch receipts (stock.picking)</field>
+            <field name="model_id" ref="stock.model_stock_picking"/>
+            <field name="group_id" ref="group_branch_receiving_employee"/>
+            <field name="operation">crud</field>
+            <field name="domain">[
+                ('picking_type_id.warehouse_id', 'in', user.branch_warehouse_ids.ids),
+                ('is_branch_receipt', '=', True),
+            ]</field>
+        </record>
+
+        <record id="branch_receipt_move_rule" model="ir.access">
+            <field name="name">Branch Receiving: own branch receipts (stock.move)</field>
+            <field name="model_id" ref="stock.model_stock_move"/>
+            <field name="group_id" ref="group_branch_receiving_employee"/>
+            <field name="operation">crud</field>
+            <field name="domain">[
+                ('picking_id.picking_type_id.warehouse_id', 'in', user.branch_warehouse_ids.ids),
+                ('picking_id.is_branch_receipt', '=', True),
+            ]</field>
+        </record>
+
+        <record id="branch_receipt_move_line_rule" model="ir.access">
+            <field name="name">Branch Receiving: own branch receipts (stock.move.line)</field>
+            <field name="model_id" ref="stock.model_stock_move_line"/>
+            <field name="group_id" ref="group_branch_receiving_employee"/>
+            <field name="operation">crud</field>
+            <field name="domain">[
+                ('picking_id.picking_type_id.warehouse_id', 'in', user.branch_warehouse_ids.ids),
+                ('picking_id.is_branch_receipt', '=', True),
+            ]</field>
+        </record>
+
+    </data>
+</odoo>

@@ -270,7 +270,9 @@ class DistributeWizard(models.TransientModel):
             element = etree.Element('field')
             element.set('name', f'qty_{index + 1}')
             element.set('string', warehouse.display_name)
-            element.set('width', '90px')
+            # ~64px of content + the cell paddings -> a column of about 80px,
+            # so 10 branch columns take about 800px (see the sizing target).
+            element.set('width', '64px')
             if anchor is not None:
                 anchor.addprevious(element)
             else:

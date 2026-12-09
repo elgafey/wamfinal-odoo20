@@ -1,0 +1,50 @@
+// Branch Receiving: step 2 distribution grid of distribute.wizard.
+// Every rule is scoped to this wizard only (the form root class
+// "o_branch_receiving_grid" and :has() for the dialog wrapper), so no other
+// list view or dialog is affected.
+
+// The Bootstrap xl dialog is ~1140px wide, which cannot host 10 branch
+// columns (~1300px+): widen the modal hosting this wizard form to ~95vw.
+// (The dialog size itself is set with dialog_size="extra-large" on the form
+// root; this rule only raises the max-width.)
+.modal-dialog:has(.o_branch_receiving_grid) {
+    max-width: 95vw;
+}
+
+.o_branch_receiving_grid {
+    // Keep the horizontal scrolling inside the list: the list renderer is
+    // already the scroll container (.table-responsive, overflow-x: auto), so
+    // cap its height and give it the vertical scroll as well. The dialog body
+    // itself does not scroll, which keeps the footer buttons always visible.
+    // (No CSS max() here: libsass cannot evaluate it with calc() inside.)
+    .o_list_renderer {
+        max-height: calc(95vh - 290px);
+        min-height: 240px;
+        overflow-y: auto;
+    }
+
+    // Sticky product column: it stays visible when the grid scrolls
+    // horizontally on smaller screens. The pinned header must stay above the
+    // sticky data cells when rows scroll under it.
+    .o_list_table thead {
+        z-index: 3;
+    }
+
+    .o_list_table thead th[data-name="product_id"] {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        // Opaque layer under the translucent header gradient, so the columns
+        // scrolling below cannot bleed through the sticky header cell.
+        background: var(--ListRenderer-thead-bg-color), var(--bs-table-bg, #fff);
+    }
+
+    .o_list_table tbody td.o_field_cell:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        // The stripe/hover/active states are painted by the bootstrap inset
+        // box-shadow on top of this opaque base, so they keep working.
+        background-color: var(--bs-table-bg, #fff);
+    }
+}

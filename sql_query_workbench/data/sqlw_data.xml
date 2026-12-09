@@ -68,13 +68,45 @@
             <t t-foreach="docs" t-as="doc">
                 <t t-call="web.internal_layout">
                     <div class="page" style="font-size: 10px;">
-                        <h4 t-out="doc.name"/>
-                        <p class="text-muted mb-2">
+                        <style>
+                            /* SQL Query Workbench printout. Plain CSS only (old QtWebKit has
+                               no flexbox/grid), scoped to .sqlw_* so no other report changes. */
+                            .sqlw_logo_box { text-align: left; margin-bottom: 6px; }
+                            body[dir="rtl"] .sqlw_logo_box { text-align: right; }
+                            .sqlw_title { color: #1b2a41; font-weight: bold; }
+                            .sqlw_params {
+                                background-color: #f4f6f9;
+                                padding: 6px 8px;
+                                -webkit-print-color-adjust: exact;
+                                print-color-adjust: exact;
+                            }
+                            .sqlw_table th, .sqlw_table td {
+                                border: none !important;
+                                border-bottom: 1px solid #dde1e8 !important;
+                            }
+                            .sqlw_table thead th {
+                                background-color: #1b2a41 !important;
+                                color: #ffffff !important;
+                                font-weight: bold;
+                                -webkit-print-color-adjust: exact;
+                                print-color-adjust: exact;
+                            }
+                            .sqlw_table tbody tr:nth-child(even) {
+                                background-color: #f4f6f9 !important;
+                                -webkit-print-color-adjust: exact;
+                                print-color-adjust: exact;
+                            }
+                        </style>
+                        <div class="sqlw_logo_box" t-if="company.logo">
+                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 50px;"/>
+                        </div>
+                        <h4 class="sqlw_title" t-out="doc.name"/>
+                        <p class="text-muted mb-2 sqlw_params">
                             <t t-foreach="doc._params().items()" t-as="kv"><span class="me-3"><t t-out="kv[0]"/>: <t t-out="kv[1]"/></span></t>
                             <span><t t-out="doc.row_count"/> rows</span>
                             <span t-if="doc.truncated"> (cut at the row cap)</span>
                         </p>
-                        <table class="table table-sm table-bordered">
+                        <table class="table table-sm table-bordered sqlw_table">
                             <thead>
                                 <tr><th>#</th><t t-foreach="doc._columns()" t-as="col"><th t-out="col"/></t></tr>
                             </thead>
